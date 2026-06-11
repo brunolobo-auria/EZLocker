@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EZLocker Design System</title>
+    
+    <!-- Fonts: Poppins as requested -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                        logo: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        locker: {
+                            black: '#000000',
+                            primary: '#0f70b7',
+                            gray: '#878786',
+                            accent: '#89a4d6',
+                            lightgray: '#c6c6c6',
+                            bg: '#dae0f3',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 10s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Styles inspired by Atelier & Aura Estates -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #dae0f3;
+            color: #000000;
+            overflow-x: hidden;
+        }
+
+        /* typography classes matching Atelier */
+        .font-logo { font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+        .font-display { font-weight: 700; letter-spacing: -0.02em; }
+
+        /* Animated Backgrounds */
+        .bg-animated-gradient {
+            background: linear-gradient(-45deg, #dae0f3, #ffffff, #89a4d6, #dae0f3);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-elegant-pattern {
+            background-image: radial-gradient(rgba(15, 112, 183, 0.05) 2px, transparent 2px), radial-gradient(rgba(15, 112, 183, 0.05) 2px, transparent 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Reveal Animations (Atelier & Aura mapping) */
+        .reveal-on-scroll, .gs-reveal-up, .gs-step-card {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.animate-in, .gs-reveal-up.animate-in, .gs-step-card.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism / Premium Panel (Atelier) */
+        .premium-panel {
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 24px 64px rgba(15, 112, 183, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+            border-radius: 1.25rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .premium-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 32px 64px rgba(15, 112, 183, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        /* Glow effects */
+        .glow-button {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .glow-button::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(90deg, #0f70b7, #89a4d6, #0f70b7);
+            filter: blur(12px);
+            opacity: 0;
+            z-index: -1;
+            border-radius: inherit;
+            transition: opacity 0.3s ease;
+        }
+        .glow-button:hover::after {
+            opacity: 0.8;
+        }
+        
+        .glow-box {
+            box-shadow: 0 0 20px rgba(15, 112, 183, 0.4);
+        }
+
+        /* Aura Estates Specifics */
+        .clip-text {
+            background: linear-gradient(90deg, #000000, #0f70b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .line-wrapper {
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: top;
+        }
+        .path-anim {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 5s linear forwards infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Dots */
+        .material-dot {
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #dae0f3; }
+        ::-webkit-scrollbar-thumb { background: #89a4d6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0f70b7; }
+    </style>
+</head>
+<body class="antialiased selection:bg-locker-primary selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto premium-panel px-6 py-3 flex justify-between items-center bg-white/80">
+            <a href="#" class="font-logo text-2xl text-locker-black flex items-center gap-2">
+                <i data-lucide="box" class="text-locker-primary w-8 h-8"></i>
+                EZLocker
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-locker-gray">
+                <a href="#typography" class="hover:text-locker-primary transition-colors">Tipografia</a>
+                <a href="#colors" class="hover:text-locker-primary transition-colors">Cores</a>
+                <a href="#components" class="hover:text-locker-primary transition-colors">Componentes</a>
+                <a href="#icons" class="hover:text-locker-primary transition-colors">Ícones</a>
+            </div>
+            <a href="#components" class="glow-button px-5 py-2.5 bg-locker-black text-white text-sm font-bold rounded-lg hover:bg-gray-900 transition-colors">
+                Ver Componentes
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ==============================================
+        Section 01 / Hero Demo
+        =============================================== -->
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-animated-gradient pt-24 pb-16">
+            <!-- Background SVG animations (Aura Estates inspiration) -->
+            <div class="absolute inset-0 pointer-events-none z-0">
+                <svg class="absolute top-0 w-[150vw] h-[150vh] left-[-25vw] opacity-30" viewBox="0 0 1000 1000" fill="none">
+                    <path class="path-anim" d="M -100 200 C 300 100, 600 500, 1100 300" stroke="#0f70b7" stroke-width="2" style="animation-duration: 8s;"></path>
+                    <path class="path-anim" d="M -100 600 C 400 800, 500 200, 1100 700" stroke="#89a4d6" stroke-width="1.5" style="animation-delay: 2s; animation-duration: 10s;"></path>
+                </svg>
+            </div>
+
+            <div class="relative z-10 w-full max-w-[1510px] mx-auto px-6 sm:px-8 lg:px-12 grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Hero Left Content -->
+                <div class="hero-side flex flex-col gap-8 reveal-on-scroll">
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full premium-panel w-fit">
+                        <span class="w-2 h-2 rounded-full bg-locker-primary animate-pulse"></span>
+                        <span class="text-xs font-bold tracking-widest text-locker-primary uppercase">Design System V1.0</span>
+                    </div>
+                    
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-locker-black">
+                        <div class="line-wrapper"><span class="gs-reveal-text">Revolucionando a</span></div><br>
+                        <div class="line-wrapper"><span class="gs-reveal-text clip-text">Entrega Inteligente</span></div>
+                    </h1>
+                    
+                    <p class="text-lg text-locker-gray max-w-[39rem] leading-relaxed font-medium">
+                        Um sistema de design premium construído para criar experiências fluidas, eliminando a necessidade de porteiros e encantando moradores e entregadores.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-6 pt-4">
+                        <a href="#components" class="glow-button w-full sm:w-auto px-8 py-4 bg-locker-primary text-white font-semibold rounded-xl shadow-[0_18px_42px_rgba(15,112,183,0.3)] hover:-translate-y-1 transition-transform flex items-center justify-center gap-3">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            Explorar Componentes
+                        </a>
+                        <a href="#typography" class="w-full sm:w-auto px-8 py-4 premium-panel text-locker-black font-semibold hover:bg-white/90 transition-colors flex items-center justify-center gap-3">
+                            Ver Documentação
+                        </a>
+                    </div>
+
+                    <!-- Metrics (Atelier inspiration) -->
+                    <div class="flex items-center gap-8 pt-8 border-t border-locker-lightgray/50 mt-4">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="box" class="w-8 h-8 text-locker-primary"></i>
+                            <div>
+                                <div class="text-2xl font-bold text-locker-black">100%</div>
+                                <div class="text-xs font-semibold text-locker-gray uppercase">Autônomo</div>
+                            </div>
+                        </div>
+                        <div class="w-px h-10 bg-locker-lightgray"></div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-locker-primary"></i>
+                            <div>
+                                <div class="text-2xl font-bold text-locker-black">Seguro</div>
+                                <div class="text-xs font-semibold text-locker-gray uppercase">Ponta a Ponta</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Visuals (Premium Panels & Cards) -->
+                <!-- Hero Right Visuals (Premium Panels & Cards) -->
+                <div class="hero-visual-bleed relative h-[600px] w-full reveal-on-scroll lg:max-w-xl mx-auto" style="transition-delay: 0.2s;">
+                    <!-- Main App Frame -->
+                    <div class="absolute inset-0 premium-panel p-4 sm:p-6 flex flex-col gap-6 animate-float z-20 bg-white/80">
+                        <!-- App Header -->
+                        <div class="flex justify-between items-center border-b border-locker-lightgray/50 pb-4">
+                            <div class="flex items-center gap-3 sm:gap-4">
+                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-locker-bg flex items-center justify-center text-locker-primary border border-locker-lightgray/50">
+                                    <i data-lucide="package" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-locker-black text-base sm:text-lg">Armário #042</div>
+                                    <div class="text-xs sm:text-sm text-locker-gray flex items-center gap-1">
+                                        <span class="w-2 h-2 rounded-full bg-green-500"></span> Disponível
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-locker-bg flex items-center justify-center text-locker-black hover:bg-locker-lightgray/30 transition-colors">
+                                <i data-lucide="more-vertical" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Main Display Area -->
+                        <div class="flex-1 rounded-[1.5rem] bg-locker-bg overflow-hidden border border-locker-lightgray/30 relative flex items-center justify-center group">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(15,112,183,0.08)_0%,transparent_70%)]"></div>
+                            
+                            <div class="text-center relative z-10">
+                                <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto bg-white rounded-full flex items-center justify-center shadow-xl mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-500 border-4 border-locker-primary/20">
+                                    <i data-lucide="smartphone-nfc" class="w-8 h-8 sm:w-10 sm:h-10 text-locker-primary"></i>
+                                </div>
+                                <h3 class="font-bold text-lg sm:text-xl text-locker-black mb-2">Aproxime o celular</h3>
+                                <p class="text-locker-gray text-xs sm:text-sm max-w-[180px] sm:max-w-[200px] mx-auto">Use o app para destrancar a porta automaticamente.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                            <button class="py-3 sm:py-4 rounded-xl bg-locker-bg text-locker-black font-semibold hover:bg-locker-lightgray/40 transition-colors border border-locker-lightgray/50 text-sm sm:text-base">Gerar Código</button>
+                            <button class="py-3 sm:py-4 rounded-xl bg-locker-primary text-white font-bold glow-button shadow-lg text-sm sm:text-base">Abrir Agora</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Decoration 1 -->
+                    <div class="absolute -right-4 lg:-right-8 top-16 premium-panel p-3 sm:p-4 rounded-2xl flex items-center gap-3 sm:gap-4 animate-float z-30" style="animation-delay: -2s;">
+                        <div class="material-dot w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-locker-accent to-locker-primary flex items-center justify-center text-white shadow-lg">
+                            <i data-lucide="fingerprint" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        </div>
+                        <div class="hidden sm:block">
+                            <div class="font-bold text-sm text-locker-black">Biometria Ativa</div>
+                            <div class="text-xs text-locker-gray">Acesso verificado</div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Decoration 2 -->
+                    <div class="absolute -left-4 lg:-left-8 bottom-24 premium-panel p-3 sm:p-4 rounded-2xl flex items-center gap-3 sm:gap-4 animate-float z-30" style="animation-delay: -4s;">
+                        <div class="material-dot w-10 h-10 sm:w-12 sm:h-12 bg-white flex items-center justify-center text-locker-primary border border-locker-lightgray/50">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 sm:w-6 sm:h-6 text-green-500"></i>
+                        </div>
+                        <div class="hidden sm:block">
+                            <div class="font-bold text-sm text-locker-black">Entrega Concluída</div>
+                            <div class="text-xs text-locker-gray">Há 2 minutos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+        Section 02 / Typography
+        =============================================== -->
+        <section id="typography" class="py-24 bg-white relative">
+            <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+                <div class="mb-16 reveal-on-scroll">
+                    <span class="text-locker-primary font-bold tracking-widest uppercase text-sm mb-2 block">Fundação</span>
+                    <h2 class="text-4xl md:text-5xl font-display text-locker-black">Tipografia</h2>
+                    <p class="text-locker-gray mt-4 max-w-2xl text-lg">A fonte escolhida foi a <strong>Poppins</strong>. Uma sans-serif geométrica que transmite modernidade, clareza e um visual amigável e tecnológico.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-12">
+                    <!-- Font Info -->
+                    <div class="lg:col-span-4 flex flex-col gap-6 reveal-on-scroll">
+                        <div class="premium-panel p-8 bg-locker-bg/30">
+                            <div class="text-6xl font-bold mb-4 text-locker-black">Aa</div>
+                            <h3 class="text-2xl font-bold mb-2 text-locker-black">Poppins</h3>
+                            <p class="text-locker-gray text-sm mb-6">Font strategy: Carregada via Google Fonts CDN, pesos de 300 a 800, com fallback para sans-serif.</p>
+                            
+                            <div class="space-y-3">
+                                <div class="flex justify-between border-b border-locker-lightgray/40 pb-2">
+                                    <span class="text-sm font-semibold">Light</span>
+                                    <span class="text-sm text-locker-gray font-light">300</span>
+                                </div>
+                                <div class="flex justify-between border-b border-locker-lightgray/40 pb-2">
+                                    <span class="text-sm font-semibold">Regular</span>
+                                    <span class="text-sm text-locker-gray font-normal">400</span>
+                                </div>
+                                <div class="flex justify-between border-b border-locker-lightgray/40 pb-2">
+                                    <span class="text-sm font-semibold">Medium</span>
+                                    <span class="text-sm text-locker-gray font-medium">500</span>
+                                </div>
+                                <div class="flex justify-between border-b border-locker-lightgray/40 pb-2">
+                                    <span class="text-sm font-semibold">SemiBold</span>
+                                    <span class="text-sm text-locker-gray font-semibold">600</span>
+                                </div>
+                                <div class="flex justify-between pb-2">
+                                    <span class="text-sm font-semibold">Bold</span>
+                                    <span class="text-sm text-locker-gray font-bold">700</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Type Scale -->
+                    <div class="lg:col-span-8 premium-panel p-8 md:p-12 bg-white reveal-on-scroll" style="transition-delay: 0.2s;">
+                        <div class="space-y-10">
+                            <!-- Headings -->
+                            <div class="grid grid-cols-1 md:grid-cols-[100px_1fr] items-baseline gap-4 border-b border-locker-lightgray/30 pb-6 group">
+                                <div class="text-xs text-locker-gray font-mono uppercase">h1</div>
+                                <div>
+                                    <div class="text-4xl md:text-6xl font-bold tracking-tight text-locker-black group-hover:text-locker-primary transition-colors">Entrega Inteligente</div>
+                                    <div class="text-xs text-locker-gray mt-2 font-mono">weight: 700 / size: 3.75rem / tracking: -0.02em</div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[100px_1fr] items-baseline gap-4 border-b border-locker-lightgray/30 pb-6 group">
+                                <div class="text-xs text-locker-gray font-mono uppercase">h2</div>
+                                <div>
+                                    <div class="text-3xl md:text-4xl font-bold tracking-tight text-locker-black group-hover:text-locker-primary transition-colors">Seu armário seguro</div>
+                                    <div class="text-xs text-locker-gray mt-2 font-mono">weight: 700 / size: 2.25rem / tracking: -0.02em</div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[100px_1fr] items-baseline gap-4 border-b border-locker-lightgray/30 pb-6 group">
+                                <div class="text-xs text-locker-gray font-mono uppercase">h3</div>
+                                <div>
+                                    <div class="text-2xl md:text-3xl font-semibold text-locker-black group-hover:text-locker-primary transition-colors">Detalhes do pedido</div>
+                                    <div class="text-xs text-locker-gray mt-2 font-mono">weight: 600 / size: 1.875rem / tracking: normal</div>
+                                </div>
+                            </div>
+
+                            <!-- Body Text -->
+                            <div class="grid grid-cols-1 md:grid-cols-[100px_1fr] items-baseline gap-4 pb-2 group">
+                                <div class="text-xs text-locker-gray font-mono uppercase">body-lg</div>
+                                <div>
+                                    <div class="text-lg text-locker-black leading-relaxed">A tecnologia EZLocker garante que suas encomendas sejam recebidas a qualquer hora, sem necessidade de intermediários.</div>
+                                    <div class="text-xs text-locker-gray mt-2 font-mono">weight: 400 / size: 1.125rem / lh: 1.75</div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[100px_1fr] items-baseline gap-4 pb-2 group">
+                                <div class="text-xs text-locker-gray font-mono uppercase">body</div>
+                                <div>
+                                    <div class="text-base text-locker-gray leading-relaxed">Acompanhe pelo aplicativo o momento exato em que sua encomenda foi depositada no armário.</div>
+                                    <div class="text-xs text-locker-gray mt-2 font-mono">weight: 400 / size: 1rem / lh: 1.5</div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[100px_1fr] items-baseline gap-4 group">
+                                <div class="text-xs text-locker-gray font-mono uppercase">caption</div>
+                                <div>
+                                    <div class="text-sm font-medium text-locker-accent uppercase tracking-wider">Acesso Liberado</div>
+                                    <div class="text-xs text-locker-gray mt-2 font-mono">weight: 500 / size: 0.875rem / text-transform: uppercase</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+        Section 03 / Color System
+        =============================================== -->
+        <section id="colors" class="py-24 bg-locker-bg relative bg-elegant-pattern">
+            <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+                <div class="mb-16 text-center reveal-on-scroll">
+                    <span class="text-locker-primary font-bold tracking-widest uppercase text-sm mb-2 block">Identidade Visual</span>
+                    <h2 class="text-4xl md:text-5xl font-display text-locker-black">Sistema de Cores</h2>
+                    <p class="text-locker-gray mt-4 max-w-2xl mx-auto text-lg">Paleta sofisticada e moderna, pensada para transmitir confiança, tecnologia e clareza nas interfaces.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Color 1: Primary -->
+                    <div class="premium-panel bg-white p-6 rounded-2xl group gs-step-card">
+                        <div class="w-full h-40 rounded-xl bg-locker-primary mb-6 shadow-lg group-hover:scale-[1.02] transition-transform flex items-end p-4">
+                            <span class="bg-white/20 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-mono">#0f70b7</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-locker-black mb-1">Primary Blue</h3>
+                        <p class="text-locker-gray text-sm mb-4">Semantic: Brand / Primary Action / Highlights</p>
+                        <div class="space-y-2 text-xs font-mono text-locker-gray">
+                            <div class="flex justify-between border-b border-gray-100 pb-1"><span>RGB</span><span>15, 112, 183</span></div>
+                            <div class="flex justify-between border-b border-gray-100 pb-1"><span>Usage</span><span>Buttons, Icons, Borders</span></div>
+                            <div class="flex justify-between"><span>Contrast</span><span class="text-green-500 font-bold">AAA (on white)</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Color 2: Black -->
+                    <div class="premium-panel bg-white p-6 rounded-2xl group gs-step-card" style="transition-delay: 0.1s;">
+                        <div class="w-full h-40 rounded-xl bg-locker-black mb-6 shadow-lg group-hover:scale-[1.02] transition-transform flex items-end p-4">
+                            <span class="bg-white/20 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-mono">#000000</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-locker-black mb-1">Deep Black</h3>
+                        <p class="text-locker-gray text-sm mb-4">Semantic: Text / Headings / Dark UI Elements</p>
+                        <div class="space-y-2 text-xs font-mono text-locker-gray">
+                            <div class="flex justify-between border-b border-gray-100 pb-1"><span>RGB</span><span>0, 0, 0</span></div>
+                            <div class="flex justify-between border-b border-gray-100 pb-1"><span>Usage</span><span>Typography, High contrast</span></div>
+                            <div class="flex justify-between"><span>Contrast</span><span class="text-green-500 font-bold">AAA (on light)</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Color 3: Accent -->
+                    <div class="premium-panel bg-white p-6 rounded-2xl group gs-step-card" style="transition-delay: 0.2s;">
+                        <div class="w-full h-40 rounded-xl bg-locker-accent mb-6 shadow-lg group-hover:scale-[1.02] transition-transform flex items-end p-4">
+                            <span class="bg-white/50 backdrop-blur-md text-locker-black px-3 py-1 rounded-lg text-xs font-mono">#89a4d6</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-locker-black mb-1">Periwinkle Accent</h3>
+                        <p class="text-locker-gray text-sm mb-4">Semantic: Secondary Action / Hover / Soft Info</p>
+                        <div class="space-y-2 text-xs font-mono text-locker-gray">
+                            <div class="flex justify-between border-b border-gray-100 pb-1"><span>RGB</span><span>137, 164, 214</span></div>
+                            <div class="flex justify-between border-b border-gray-100 pb-1"><span>Usage</span><span>Tags, Badges, Secondary BG</span></div>
+                            <div class="flex justify-between"><span>Contrast</span><span class="text-yellow-500 font-bold">AA (on black)</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Color 4: Gray -->
+                    <div class="premium-panel bg-white p-6 rounded-2xl group gs-step-card" style="transition-delay: 0.3s;">
+                        <div class="w-full h-40 rounded-xl bg-locker-gray mb-6 shadow-lg group-hover:scale-[1.02] transition-transform flex items-end p-4">
+                            <span class="bg-white/30 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-mono">#878786</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-locker-black mb-1">Neutral Gray</h3>
+                        <p class="text-locker-gray text-sm mb-4">Semantic: Body text / Muted Info</p>
+                        <div class="space-y-2 text-xs font-mono text-locker-gray">
+                            <div class="flex justify-between border-b border-gray-100 pb-1"><span>RGB</span><span>135, 135, 134</span></div>
+                            <div class="flex justify-between border-b border-gray-100 pb-1"><span>Usage</span><span>Descriptions, Subtitles</span></div>
+                            <div class="flex justify-between"><span>Contrast</span><span class="text-green-500 font-bold">AA (on white)</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Color 5: Light Gray -->
+                    <div class="premium-panel bg-white p-6 rounded-2xl group gs-step-card" style="transition-delay: 0.4s;">
+                        <div class="w-full h-40 rounded-xl bg-locker-lightgray mb-6 shadow-inner border border-gray-200 group-hover:scale-[1.02] transition-transform flex items-end p-4">
+                            <span class="bg-white/60 backdrop-blur-md text-locker-black px-3 py-1 rounded-lg text-xs font-mono">#c6c6c6</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-locker-black mb-1">Light Border</h3>
+                        <p class="text-locker-gray text-sm mb-4">Semantic: Dividers / Borders / Disabled</p>
+                        <div class="space-y-2 text-xs font-mono text-locker-gray">
+                            <div class="flex justify-between border-b border-gray-100 pb-1"><span>RGB</span><span>198, 198, 198</span></div>
+                            <div class="flex justify-between border-b border-gray-100 pb-1"><span>Usage</span><span>Lines, Inactive elements</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Color 6: Background -->
+                    <div class="premium-panel bg-white p-6 rounded-2xl group gs-step-card" style="transition-delay: 0.5s;">
+                        <div class="w-full h-40 rounded-xl bg-locker-bg mb-6 shadow-inner border border-gray-100 group-hover:scale-[1.02] transition-transform flex items-end p-4">
+                            <span class="bg-white/60 backdrop-blur-md text-locker-black px-3 py-1 rounded-lg text-xs font-mono">#dae0f3</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-locker-black mb-1">Surface Blue</h3>
+                        <p class="text-locker-gray text-sm mb-4">Semantic: App Background / Cards / Sections</p>
+                        <div class="space-y-2 text-xs font-mono text-locker-gray">
+                            <div class="flex justify-between border-b border-gray-100 pb-1"><span>RGB</span><span>218, 224, 243</span></div>
+                            <div class="flex justify-between border-b border-gray-100 pb-1"><span>Usage</span><span>Page BG, Hover surfaces</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+        Section 04 / Components & Animations
+        =============================================== -->
+        <section id="components" class="py-24 bg-white relative">
+            <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+                <div class="mb-16 reveal-on-scroll">
+                    <span class="text-locker-primary font-bold tracking-widest uppercase text-sm mb-2 block">UI Kit</span>
+                    <h2 class="text-4xl md:text-5xl font-display text-locker-black">Componentes Interativos</h2>
+                    <p class="text-locker-gray mt-4 max-w-2xl text-lg">Elementos modulares prontos para uso, com animações embutidas de hover, foco e micro-interações.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    
+                    <!-- Buttons & Inputs -->
+                    <div class="space-y-12 reveal-on-scroll">
+                        <!-- Buttons -->
+                        <div>
+                            <h3 class="text-xl font-bold border-b border-locker-lightgray/40 pb-3 mb-6">Buttons</h3>
+                            <div class="flex flex-wrap gap-4 items-center premium-panel p-6 bg-locker-bg/30">
+                                <button class="glow-button px-6 py-3 bg-locker-primary text-white font-semibold rounded-xl hover:-translate-y-1 transition-transform">
+                                    Primary Action
+                                </button>
+                                <button class="px-6 py-3 bg-locker-black text-white font-semibold rounded-xl hover:bg-gray-800 hover:-translate-y-1 transition-all shadow-lg">
+                                    Secondary Dark
+                                </button>
+                                <button class="px-6 py-3 bg-locker-accent/20 text-locker-primary font-semibold rounded-xl hover:bg-locker-accent/40 transition-colors">
+                                    Soft Accent
+                                </button>
+                                <button class="px-6 py-3 border-2 border-locker-lightgray text-locker-gray font-semibold rounded-xl hover:border-locker-primary hover:text-locker-primary transition-colors">
+                                    Outline
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Inputs -->
+                        <div>
+                            <h3 class="text-xl font-bold border-b border-locker-lightgray/40 pb-3 mb-6">Inputs & Controls</h3>
+                            <div class="space-y-4 premium-panel p-6 bg-locker-bg/30">
+                                <div class="relative group">
+                                    <label class="block text-sm font-semibold text-locker-gray mb-1">Código de Acesso</label>
+                                    <div class="relative">
+                                        <i data-lucide="key" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-locker-lightgray group-focus-within:text-locker-primary transition-colors"></i>
+                                        <input type="text" placeholder="Digite o PIN..." class="w-full pl-12 pr-4 py-3 bg-white border-2 border-locker-lightgray/50 rounded-xl focus:outline-none focus:border-locker-primary focus:ring-4 focus:ring-locker-primary/20 transition-all font-mono text-locker-black">
+                                    </div>
+                                </div>
+                                <div class="relative group">
+                                    <label class="block text-sm font-semibold text-locker-gray mb-1">Selecione o Armário</label>
+                                    <select class="w-full px-4 py-3 bg-white border-2 border-locker-lightgray/50 rounded-xl focus:outline-none focus:border-locker-primary appearance-none cursor-pointer">
+                                        <option>Armário Principal - Térreo</option>
+                                        <option>Armário Secundário - Subsolo</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="absolute right-4 top-[2.4rem] w-5 h-5 text-locker-gray pointer-events-none"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Badges & Tooltips -->
+                        <div>
+                            <h3 class="text-xl font-bold border-b border-locker-lightgray/40 pb-3 mb-6">Badges & Tags</h3>
+                            <div class="flex gap-4 premium-panel p-6 bg-locker-bg/30">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 font-bold text-xs rounded-full flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Online</span>
+                                <span class="px-3 py-1 bg-red-100 text-red-700 font-bold text-xs rounded-full">Ocupado</span>
+                                <span class="px-3 py-1 bg-locker-accent/20 text-locker-primary font-bold text-xs rounded-md">Nova Entrega</span>
+                                <span class="px-3 py-1 border border-locker-lightgray text-locker-gray font-bold text-xs rounded-md">Manutenção</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Complex Components -->
+                    <div class="space-y-12 reveal-on-scroll" style="transition-delay: 0.2s;">
+                        <!-- Cards -->
+                        <div>
+                            <h3 class="text-xl font-bold border-b border-locker-lightgray/40 pb-3 mb-6">Cards & Panels</h3>
+                            
+                            <div class="premium-panel p-6 bg-white hover:shadow-2xl transition-all duration-500 group cursor-pointer relative overflow-hidden">
+                                <!-- Hover Glow BG -->
+                                <div class="absolute -right-20 -top-20 w-40 h-40 bg-locker-primary/10 rounded-full blur-3xl group-hover:bg-locker-primary/20 transition-all duration-700"></div>
+                                
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="w-12 h-12 rounded-full bg-locker-bg flex items-center justify-center text-locker-primary">
+                                        <i data-lucide="box" class="w-6 h-6"></i>
+                                    </div>
+                                    <span class="px-3 py-1 bg-locker-accent/20 text-locker-primary rounded-full text-xs font-bold">Entrega #982</span>
+                                </div>
+                                <h4 class="text-xl font-bold text-locker-black mb-2 group-hover:text-locker-primary transition-colors">Caixa Média</h4>
+                                <p class="text-sm text-locker-gray mb-6">Depositado por Mercado Livre há 45 min. Aguardando retirada pelo morador do 402.</p>
+                                
+                                <button class="w-full py-3 bg-locker-bg text-locker-primary font-bold rounded-xl group-hover:bg-locker-primary group-hover:text-white transition-colors">
+                                    Notificar Morador mais uma vez
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Modal Alert -->
+                        <div>
+                            <h3 class="text-xl font-bold border-b border-locker-lightgray/40 pb-3 mb-6">Modal / Alert</h3>
+                            
+                            <div class="premium-panel p-6 bg-white relative overflow-hidden shadow-2xl border-t-4 border-t-locker-primary">
+                                <div class="flex gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-locker-primary/10 flex items-center justify-center text-locker-primary shrink-0">
+                                        <i data-lucide="bell-ring" class="w-5 h-5 animate-[ring_2s_ease-in-out_infinite]"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-locker-black text-lg mb-1">Abertura de Porta</h4>
+                                        <p class="text-sm text-locker-gray mb-4">Tem certeza que deseja forçar a abertura da porta B4 remotamente? Esta ação ficará registrada.</p>
+                                        <div class="flex gap-3">
+                                            <button class="px-4 py-2 bg-locker-lightgray/30 text-locker-black rounded-lg text-sm font-semibold hover:bg-locker-lightgray/50 transition-colors">Cancelar</button>
+                                            <button class="px-4 py-2 bg-locker-primary text-white rounded-lg text-sm font-semibold glow-button">Confirmar Abertura</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+        Section 05 / Icons & Grid
+        =============================================== -->
+        <section id="icons" class="py-24 bg-locker-black relative overflow-hidden">
+            <!-- Background Glows -->
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-locker-primary/20 rounded-full blur-[100px] pointer-events-none"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-locker-accent/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
+                <div class="mb-16 text-center reveal-on-scroll text-white">
+                    <span class="text-locker-accent font-bold tracking-widest uppercase text-sm mb-2 block">Iconografia</span>
+                    <h2 class="text-4xl md:text-5xl font-display text-white">Lucide Icons</h2>
+                    <p class="text-locker-gray mt-4 max-w-2xl mx-auto text-lg">Biblioteca de ícones SVG limpa e consistente, renderizada com precisão geométrica.</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 reveal-on-scroll">
+                    <!-- Icon Boxes -->
+                    <div class="premium-panel bg-white/5 border-white/10 hover:bg-white/10 p-6 flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 group cursor-pointer">
+                        <i data-lucide="package" class="w-8 h-8 text-locker-accent group-hover:text-white transition-colors"></i>
+                        <span class="text-xs text-locker-gray group-hover:text-white">package</span>
+                    </div>
+                    <div class="premium-panel bg-white/5 border-white/10 hover:bg-white/10 p-6 flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 group cursor-pointer">
+                        <i data-lucide="lock" class="w-8 h-8 text-locker-accent group-hover:text-white transition-colors"></i>
+                        <span class="text-xs text-locker-gray group-hover:text-white">lock</span>
+                    </div>
+                    <div class="premium-panel bg-white/5 border-white/10 hover:bg-white/10 p-6 flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 group cursor-pointer">
+                        <i data-lucide="unlock" class="w-8 h-8 text-locker-accent group-hover:text-white transition-colors"></i>
+                        <span class="text-xs text-locker-gray group-hover:text-white">unlock</span>
+                    </div>
+                    <div class="premium-panel bg-white/5 border-white/10 hover:bg-white/10 p-6 flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 group cursor-pointer">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-locker-accent group-hover:text-white transition-colors"></i>
+                        <span class="text-xs text-locker-gray group-hover:text-white">shield</span>
+                    </div>
+                    <div class="premium-panel bg-white/5 border-white/10 hover:bg-white/10 p-6 flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 group cursor-pointer">
+                        <i data-lucide="smartphone-nfc" class="w-8 h-8 text-locker-accent group-hover:text-white transition-colors"></i>
+                        <span class="text-xs text-locker-gray group-hover:text-white">nfc</span>
+                    </div>
+                    <div class="premium-panel bg-white/5 border-white/10 hover:bg-white/10 p-6 flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 group cursor-pointer">
+                        <i data-lucide="scan-line" class="w-8 h-8 text-locker-accent group-hover:text-white transition-colors"></i>
+                        <span class="text-xs text-locker-gray group-hover:text-white">scan</span>
+                    </div>
+                    <div class="premium-panel bg-white/5 border-white/10 hover:bg-white/10 p-6 flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 group cursor-pointer">
+                        <i data-lucide="history" class="w-8 h-8 text-locker-accent group-hover:text-white transition-colors"></i>
+                        <span class="text-xs text-locker-gray group-hover:text-white">history</span>
+                    </div>
+                    <div class="premium-panel bg-white/5 border-white/10 hover:bg-white/10 p-6 flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 group cursor-pointer">
+                        <i data-lucide="users" class="w-8 h-8 text-locker-accent group-hover:text-white transition-colors"></i>
+                        <span class="text-xs text-locker-gray group-hover:text-white">users</span>
+                    </div>
+                    <div class="premium-panel bg-white/5 border-white/10 hover:bg-white/10 p-6 flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 group cursor-pointer">
+                        <i data-lucide="bell" class="w-8 h-8 text-locker-accent group-hover:text-white transition-colors"></i>
+                        <span class="text-xs text-locker-gray group-hover:text-white">bell</span>
+                    </div>
+                    <div class="premium-panel bg-white/5 border-white/10 hover:bg-white/10 p-6 flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 group cursor-pointer">
+                        <i data-lucide="settings" class="w-8 h-8 text-locker-accent group-hover:text-white transition-colors"></i>
+                        <span class="text-xs text-locker-gray group-hover:text-white">settings</span>
+                    </div>
+                    <div class="premium-panel bg-white/5 border-white/10 hover:bg-white/10 p-6 flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 group cursor-pointer">
+                        <i data-lucide="building-2" class="w-8 h-8 text-locker-accent group-hover:text-white transition-colors"></i>
+                        <span class="text-xs text-locker-gray group-hover:text-white">building</span>
+                    </div>
+                    <div class="premium-panel bg-white/5 border-white/10 hover:bg-white/10 p-6 flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 group cursor-pointer">
+                        <i data-lucide="layout-grid" class="w-8 h-8 text-locker-accent group-hover:text-white transition-colors"></i>
+                        <span class="text-xs text-locker-gray group-hover:text-white">grid</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+        Footer Demo
+        =============================================== -->
+        <footer class="bg-white py-12 border-t border-locker-lightgray/30 text-center">
+            <div class="font-logo text-3xl text-locker-black flex items-center justify-center gap-2 mb-4">
+                <i data-lucide="box" class="text-locker-primary w-8 h-8"></i>
+                EZLocker
+            </div>
+            <p class="text-locker-gray">Design System • V1.0</p>
+        </footer>
+    </main>
+
+    <!-- Interactions & Animations Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Icons
+            lucide.createIcons();
+
+            // Reveal on Scroll Observer
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                        // Optional: stop observing once animated
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Select all elements that should animate on scroll
+            const revealElements = document.querySelectorAll('.reveal-on-scroll, .gs-step-card');
+            revealElements.forEach((el, index) => {
+                // Ensure they have the base class
+                if (!el.classList.contains('reveal-on-scroll') && !el.classList.contains('gs-step-card')) {
+                    el.classList.add('reveal-on-scroll');
+                }
+                observer.observe(el);
+            });
+
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-2');
+                    navbar.classList.remove('py-4');
+                } else {
+                    navbar.classList.add('py-4');
+                    navbar.classList.remove('py-2');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
