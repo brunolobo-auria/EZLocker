@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
   
   <style>
     /* ================================================
@@ -101,7 +100,7 @@
       --duration-fast: 200ms;
       --duration-base: 350ms;
       --duration-slow: 600ms;
-      --duration-reveal: 1000ms;
+      --duration-reveal: 600ms;
     }
 
     /* ================================================
@@ -192,13 +191,13 @@
     }
 
     /* Stagger Delays */
-    .delay-100 { transition-delay: 100ms; }
-    .delay-200 { transition-delay: 200ms; }
-    .delay-300 { transition-delay: 300ms; }
-    .delay-400 { transition-delay: 400ms; }
-    .delay-500 { transition-delay: 500ms; }
-    .delay-600 { transition-delay: 600ms; }
-    .delay-700 { transition-delay: 700ms; }
+    .delay-100 { transition-delay: 50ms; }
+    .delay-200 { transition-delay: 100ms; }
+    .delay-300 { transition-delay: 150ms; }
+    .delay-400 { transition-delay: 200ms; }
+    .delay-500 { transition-delay: 250ms; }
+    .delay-600 { transition-delay: 300ms; }
+    .delay-700 { transition-delay: 350ms; }
 
     @media (prefers-reduced-motion: reduce) {
       .reveal-on-scroll, .reveal-from-left, .reveal-scale {
@@ -1306,6 +1305,41 @@
 
   <style>
     /* Custom Additions for the Hero */
+    /* Curved Flying Elements */
+    .curve-anim {
+      stroke-linecap: round;
+      animation: flyCurve linear infinite;
+    }
+    /* Total cycle = dash + gap. We animate from total cycle to 0 for a seamless loop */
+    .curve-1 { stroke-dasharray: 2 120; animation-duration: 18s; animation-name: flyCurve122; }
+    .curve-2 { stroke-dasharray: 1 140; animation-duration: 22s; animation-delay: -5s; animation-name: flyCurve141; }
+    .curve-3 { stroke-dasharray: 1.5 150; animation-duration: 25s; animation-delay: -12s; animation-name: flyCurve151; }
+    .curve-4 { stroke-dasharray: 2.5 130; animation-duration: 20s; animation-delay: -3s; animation-name: flyCurve132; }
+    .curve-5 { stroke-dasharray: 1 160; animation-duration: 28s; animation-delay: -15s; animation-name: flyCurve161; }
+    .curve-6 { stroke-dasharray: 2 110; animation-duration: 16s; animation-delay: -8s; animation-name: flyCurve112; }
+
+    @keyframes flyCurve122 { from { stroke-dashoffset: 122; } to { stroke-dashoffset: 0; } }
+    @keyframes flyCurve141 { from { stroke-dashoffset: 141; } to { stroke-dashoffset: 0; } }
+    @keyframes flyCurve151 { from { stroke-dashoffset: 151.5; } to { stroke-dashoffset: 0; } }
+    @keyframes flyCurve132 { from { stroke-dashoffset: 132.5; } to { stroke-dashoffset: 0; } }
+    @keyframes flyCurve161 { from { stroke-dashoffset: 161; } to { stroke-dashoffset: 0; } }
+    @keyframes flyCurve112 { from { stroke-dashoffset: 112; } to { stroke-dashoffset: 0; } }
+
+    .hero-anim {
+      opacity: 0;
+      animation: heroFadeIn 0.5s var(--ease-smooth) forwards;
+    }
+    .hero-anim-1 { animation-delay: 0.05s; }
+    .hero-anim-2 { animation-delay: 0.1s; }
+    .hero-anim-3 { animation-delay: 0.15s; }
+    .hero-anim-4 { animation-delay: 0.2s; }
+    .hero-anim-5 { animation-delay: 0.25s; }
+    
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .hero-split {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1565,12 +1599,26 @@
       <div class="glow-orb glow-orb-primary" style="width:800px;height:800px;top:-250px;right:-200px;opacity:0.35;"></div>
       <div class="glow-orb glow-orb-secondary" style="width:600px;height:600px;bottom:-150px;left:-150px;opacity:0.25;"></div>
 
-      <!-- Abstract Tech Lines -->
+      <!-- Free Floating Curved Elements -->
       <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;">
-        <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1000 200" fill="none" preserveAspectRatio="xMidYMid slice">
-          <path d="M -100 100 C 300 50, 600 150, 1100 80" stroke="#0f70b7" stroke-width="1.5" opacity="0.4" class="path-anim" style="stroke-dashoffset:1200px;stroke-dasharray:1200;"></path>
-          <path d="M -100 160 C 400 200, 500 60, 1100 140" stroke="#89a4d6" stroke-width="1" opacity="0.25" class="path-anim" style="stroke-dashoffset:1300px;stroke-dasharray:1300;"></path>
-          <path d="M 200 -20 C 400 50, 800 30, 1100 140" stroke="#dae0f3" stroke-width="0.7" opacity="0.15" class="path-anim" style="stroke-dashoffset:950px;stroke-dasharray:950;"></path>
+        <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1000 300" fill="none" preserveAspectRatio="xMidYMid slice">
+          <!-- Path 1: BL to TR -->
+          <path d="M -100 350 C 200 100, 600 400, 1200 -50" pathLength="100" stroke="#0f70b7" stroke-width="1.5" opacity="0.3" class="curve-anim curve-1"></path>
+          
+          <!-- Path 2: TR to BL -->
+          <path d="M 1100 50 C 700 300, 400 -100, -100 250" pathLength="100" stroke="#89a4d6" stroke-width="1.5" opacity="0.4" class="curve-anim curve-2"></path>
+          
+          <!-- Path 3: TL to BR (S-curve) -->
+          <path d="M -50 -50 C 300 300, 700 -100, 1100 350" pathLength="100" stroke="#dae0f3" stroke-width="1" opacity="0.25" class="curve-anim curve-3"></path>
+          
+          <!-- Path 4: Right to Left looping -->
+          <path d="M 1200 200 C 800 -100, 200 400, -200 100" pathLength="100" stroke="#0f70b7" stroke-width="1.5" opacity="0.35" class="curve-anim curve-4"></path>
+          
+          <!-- Path 5: Bottom to Top -->
+          <path d="M 300 400 C 400 100, 800 200, 700 -100" pathLength="100" stroke="#89a4d6" stroke-width="2" opacity="0.2" class="curve-anim curve-5"></path>
+          
+          <!-- Path 6: Left to Right bottom -->
+          <path d="M -100 250 C 400 300, 500 100, 1100 280" pathLength="100" stroke="#ffffff" stroke-width="1" opacity="0.2" class="curve-anim curve-6"></path>
         </svg>
       </div>
 
@@ -1579,21 +1627,21 @@
           
           <!-- LEFT: Typography, Buttons & Reference Metrics -->
           <div style="position:relative; z-index:10; max-width: 620px;">
-            <div class="hero-eyebrow reveal-on-scroll">
+            <div class="hero-eyebrow hero-anim hero-anim-1">
               <div class="hero-eyebrow-dot"></div>
               Logística Inteligente
             </div>
             
-            <h1 class="hero-title reveal-on-scroll delay-100" style="font-size: clamp(2rem, 4.2vw, 3.5rem); margin-bottom: 1.5rem; line-height: 1.05;">
+            <h1 class="hero-title hero-anim hero-anim-2" style="font-size: clamp(2rem, 4.2vw, 3.5rem); margin-bottom: 1.5rem; line-height: 1.05;">
               Visualize a entrega <br>
               antes mesmo de <span class="gradient-text">acontecer.</span>
             </h1>
             
-            <p class="hero-subtitle reveal-on-scroll delay-200" style="margin-bottom: 2.5rem;">
+            <p class="hero-subtitle hero-anim hero-anim-3" style="margin-bottom: 2.5rem;">
               Faça upload do seu fluxo de encomendas, explore múltiplos módulos de armários e gere operações automatizadas em minutos com a tecnologia EZLocker.
             </p>
             
-            <div class="hero-cta reveal-on-scroll delay-300" style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
+            <div class="hero-cta hero-anim hero-anim-4" style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
               <!-- Dark Primary button with Icon -->
               <a href="#demo" class="btn btn-primary btn-lg" style="box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
                 <i data-lucide="upload-cloud" style="width: 18px; height: 18px; margin-right: 4px;"></i>
@@ -1607,7 +1655,7 @@
             </div>
             
             <!-- Reference Style Metrics -->
-            <div class="hero-metrics-ref reveal-on-scroll delay-400">
+            <div class="hero-metrics-ref hero-anim hero-anim-5">
               <div class="metric-item">
                 <i data-lucide="users" class="metric-icon" style="width: 22px; height: 22px;"></i>
                 <div class="metric-content">
@@ -1637,13 +1685,13 @@
               </div>
             </div>
             
-            <div class="reveal-on-scroll delay-500" style="margin-top: 1.5rem; font-size: 0.75rem; color: var(--text-muted);">
+            <div class="hero-anim hero-anim-5" style="margin-top: 1.5rem; font-size: 0.75rem; color: var(--text-muted);">
               Amado por síndicos, moradores e gigantes da logística corporativa.
             </div>
           </div>
 
           <!-- RIGHT: Out of the Box Locker Matrix Concept -->
-          <div class="locker-grid-wrapper reveal-scale delay-300">
+          <div class="locker-grid-wrapper hero-anim hero-anim-3">
             <div class="logic-lines"></div>
 
             <div class="locker-matrix" id="interactive-locker">
@@ -1715,6 +1763,7 @@
 
   </main>
 
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     // Initialize Lucide Icons
     lucide.createIcons();
