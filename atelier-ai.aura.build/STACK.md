@@ -1,0 +1,3 @@
+- **Tailwind CSS** — utility-first CSS framework used for all layout and styling
+- **Lucide** — icon library used throughout the interface
+- **Google Fonts** — used for typography

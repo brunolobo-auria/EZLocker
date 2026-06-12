@@ -1,0 +1,3 @@
+<svg class="absolute inset-0 w-[200%] h-full -z-10 pointer-events-none" fill="none" viewBox="0 0 2000 500">
+<path class="path-anim" d="M -100 250 Q 500 0, 1000 250 T 2100 250" opacity="0.4" stroke="#E6A756" stroke-width="3" style="stroke-dashoffset: 2274px; stroke-dasharray: 2273.88;"></path>
+</svg>

@@ -1,0 +1,5 @@
+- **Tailwind CSS** — utility-first CSS framework used for all layout and styling
+- **Lucide** — icon library used throughout the interface
+- **GSAP** — used for complex scroll animations and interactions
+- **ScrollTrigger** — GSAP plugin used for scroll-based animations
+- **Google Fonts** — used for typography
