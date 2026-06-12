@@ -1048,11 +1048,48 @@
       margin-bottom: 2rem;
     }
     .hero-eyebrow-dot {
-      width: 6px; height: 6px;
+      width: 8px; height: 8px;
       background: var(--color-blue-primary);
       border-radius: 50%;
-      animation: pulse-glow 2s ease-in-out infinite;
-      box-shadow: 0 0 6px var(--color-blue-primary);
+      animation: dotBlink 2s ease-in-out infinite;
+      box-shadow: 0 0 10px var(--color-blue-primary);
+    }
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+    .btn-border-sweep {
+      position: relative;
+      overflow: hidden;
+      background: transparent !important;
+      border: none !important;
+      color: var(--text-primary);
+      box-shadow: 0 0 20px rgba(15, 112, 183, 0.3);
+      border-radius: 100px !important;
+      z-index: 1;
+    }
+    .btn-border-sweep::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: conic-gradient(from 0deg, transparent 70%, var(--color-blue-primary) 80%, #00f0ff 100%);
+      animation: spin-slow 2.5s linear infinite;
+      z-index: -2;
+    }
+    .btn-border-sweep::after {
+      content: '';
+      position: absolute;
+      inset: 1.5px;
+      background: #0a0e1a;
+      border-radius: 100px !important;
+      z-index: -1;
+      transition: background 0.3s ease;
+    }
+    .btn-border-sweep:hover::after {
+      background: #111c33;
+    }
+    .btn-border-sweep:hover {
+      box-shadow: 0 0 30px rgba(15, 112, 183, 0.6);
     }
     .hero-title {
       font-size: var(--text-h1);
@@ -1812,9 +1849,11 @@
             
             <div class="hero-cta hero-anim hero-anim-4" style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
               <!-- Dark Primary button with Icon -->
-              <a href="#demo" class="btn btn-primary btn-lg" style="box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
-                <i data-lucide="upload-cloud" style="width: 18px; height: 18px; margin-right: 4px;"></i>
-                Simular Operação
+              <a href="#demo" class="btn btn-lg btn-border-sweep" style="padding: 0;">
+                <span style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; gap: 6px; padding: 0 1.75rem;">
+                  <i data-lucide="upload-cloud" style="width: 18px; height: 18px;"></i>
+                  Simular Operação
+                </span>
               </a>
               <!-- Light/Ghost secondary button with Icon -->
               <a href="#plataforma" class="btn btn-ghost btn-lg" style="background: rgba(255,255,255,0.03);">
